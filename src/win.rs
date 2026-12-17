@@ -4,6 +4,7 @@ pub const HKCU: Handle = -2147483647;
 pub const NIM_ADD: u32 = 0;
 pub const NIM_MODIFY: u32 = 1;
 pub const NIM_DELETE: u32 = 2;
+pub const NIM_SETFOCUS: u32 = 3;
 
 #[repr(C)]
 pub struct Point {
@@ -118,6 +119,7 @@ unsafe extern "system" {
     pub fn AppendMenuA(menu: Handle, flags: u32, id: usize, label: Str) -> i32;
     pub fn GetCursorPos(point: *mut Point) -> i32;
     pub fn SetForegroundWindow(hwnd: Handle) -> i32;
+    pub safe fn GetForegroundWindow() -> Handle;
     pub fn TrackPopupMenu(menu: Handle, flags: u32, x: i32, y: i32, reserved: i32, hwnd: Handle, rect: usize) -> i32;
     pub fn DestroyMenu(menu: Handle) -> i32;
     pub fn MessageBoxW(hwnd: Handle, text: *const u16, caption: *const u16, flags: u32) -> i32;

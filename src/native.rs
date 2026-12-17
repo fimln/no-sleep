@@ -174,7 +174,12 @@ impl Window {
             // SAFETY: Both handles belong to this thread and remain live until the popup closes.
             let is_displayed = unsafe { TrackPopupMenu(menu, 0x2, point.x, point.y, 0, self.0, 0) };
             post(self.0, 0, 0);
-            (is_displayed != 0).then_some(()).ok_or(AppError::Menu)
+            // SAFETY: Shell reads the initialized icon identifier synchronously.
+            let focus_released = GetForegroundWindow() != self.0
+                || unsafe { Shell_NotifyIconA(NIM_SETFOCUS, &self.notification()) } != 0;
+            (is_displayed != 0 && focus_released)
+                .then_some(())
+                .ok_or(AppError::Menu)
         } else {
             Err(AppError::Menu)
         };
